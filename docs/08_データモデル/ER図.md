@@ -244,7 +244,6 @@ erDiagram
     is_export_enabled boolean
     is_weekly_gallery_enabled boolean
     is_weekend_digest_email_enabled boolean
-    unsubscribe_token varchar_64 UK "null"
     created_at timestamptz
     updated_at timestamptz
   }

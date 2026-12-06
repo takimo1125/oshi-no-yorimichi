@@ -2,7 +2,7 @@
 
 ## 処理概要
 
-- `POST /billing/checkout-expirations`
+- `POST /billing/checkout/expire`
 - Checkout を中断して戻った人の、前の Checkout のセッションを Stripe に失効させ、失効できたら申し込みの確認中を解く。契約の状態を [API84](../API84/README.md) と同じ形で返す
 - 参照：機能一覧 G-01・G-02、UIS40
 
@@ -20,7 +20,7 @@ sequenceDiagram
   participant DB as DB
   participant Stripe as Stripe
   U ->> Next : 操作
-  Next ->> Gin : POST /billing/checkout-expirations
+  Next ->> Gin : POST /billing/checkout/expire
   Gin ->> DB : stripe_checkout_session_id を取得する
   Gin ->> Stripe : 前の Checkout のセッションを失効させる
   Gin ->> DB : checkout_started_at を NULL に戻す

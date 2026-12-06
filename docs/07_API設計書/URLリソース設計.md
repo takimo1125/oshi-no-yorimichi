@@ -19,7 +19,7 @@
 | [API03](./API03/README.md) | /auth/signups/email/resend | POST | メール登録の確認コードを送り直す |
 | [API04](./API04/README.md) | /auth/signups/google/complete | POST | Googleでの新規登録を完了する |
 | [API05](./API05/README.md) | /auth/google/authorization-url | GET | Googleログイン用の認可URLを作る |
-| [API06](./API06/README.md) | /auth/google/exchanges | POST | Googleの認可コードをトークンに交換する（戻り先の処理） |
+| [API06](./API06/README.md) | /auth/google/exchange | POST | Googleの認可コードをトークンに交換する（戻り先の処理） |
 | [API07](./API07/README.md) | /auth/login | POST | ログインする |
 | [API08](./API08/README.md) | /auth/logout | POST | ログアウトする |
 | [API09](./API09/README.md) | /auth/refresh | POST | リフレッシュトークンでアクセストークンを更新する |
@@ -79,20 +79,15 @@
 
 | API | URI | HTTP method | 説明 |
 | --- | --- | --- | --- |
+| [API37](./API37/README.md) | /tags | GET | タグを検索する（`q` は必須） |
 | [API35](./API35/README.md) | /tags/{tag_name} | GET | タグの情報を取得する |
 | [API36](./API36/README.md) | /tags/{tag_name}/records | GET | そのタグが付いた記録の一覧を取得する |
-
-## search（検索）
-
-| API | URI | HTTP method | 説明 |
-| --- | --- | --- | --- |
-| [API37](./API37/README.md) | /search/tags | GET | タグを検索する |
-| [API38](./API38/README.md) | /search/users | GET | 利用者を検索する |
 
 ## users（利用者）
 
 | API | URI | HTTP method | 説明 |
 | --- | --- | --- | --- |
+| [API38](./API38/README.md) | /users | GET | 利用者を検索する（`q` は必須） |
 | [API39](./API39/README.md) | /users/{user_name} | GET | 利用者を1人取得する |
 | [API40](./API40/README.md) | /users/{user_name}/records | GET | その利用者の記録の一覧を取得する |
 | [API41](./API41/README.md) | /users/{user_name}/exhibitions | GET | その利用者の展示の一覧を取得する |
@@ -153,7 +148,7 @@
 | API | URI | HTTP method | 説明 |
 | --- | --- | --- | --- |
 | [API62](./API62/README.md) | /reports | POST | 通報を投稿する |
-| [API63](./API63/README.md) | /reports | GET | 対象を自分がすでに通報しているかを取得する |
+| [API63](./API63/README.md) | /reports | GET | 対象への自分の通報を取得する（通報済みなら 1 件、まだなら 0 件の一覧） |
 
 ## exhibitions（展示）
 
@@ -170,13 +165,13 @@
 
 | API | URI | HTTP method | 説明 |
 | --- | --- | --- | --- |
-| [API70](./API70/README.md) | /weekly-galleries/{week}（`{week}` を省くと最新の週） | GET | その週の週刊ギャラリーを取得する |
+| [API70](./API70/README.md) | /weekly-galleries/{week}（`{week}` に `latest` を渡すと最新の週） | GET | その週の週刊ギャラリーを取得する |
 
 ## monthly-pages（月別ページ）
 
 | API | URI | HTTP method | 説明 |
 | --- | --- | --- | --- |
-| [API71](./API71/README.md) | /monthly-pages/{month}（`{month}` を省くと最新の月） | GET | その月の自分の月別ページを取得する |
+| [API71](./API71/README.md) | /monthly-pages/{month}（`{month}` に `latest` を渡すと最新の月） | GET | その月の自分の月別ページを取得する |
 
 ## notifications（通知）
 
@@ -197,8 +192,8 @@
 
 | API | URI | HTTP method | 説明 |
 | --- | --- | --- | --- |
-| [API77](./API77/README.md) | /unsubscriptions/{unsubscribe_token} | GET | 配信停止トークンが使えるか確認する |
-| [API78](./API78/README.md) | /unsubscriptions/{unsubscribe_token} | POST | 週末便メールの配信停止を実行する |
+| API77 | — | — | 欠番（週末便メールの配信停止は、ログインしてから [API76](./API76/README.md) で行う。理由：トークンをパスや本文に載せず、ほかの API と同じログインの確かめで済ませるため） |
+| API78 | — | — | 欠番（週末便メールの配信停止は、ログインしてから [API76](./API76/README.md) で行う。理由：トークンをパスや本文に載せず、ほかの API と同じログインの確かめで済ませるため） |
 
 ## legal-documents（規約の本文）
 
@@ -232,9 +227,9 @@
 | [API84](./API84/README.md) | /billing | GET | 自分の展示プラスの契約の状態を取得する |
 | [API85](./API85/README.md) | /billing/checkout-sessions | POST | 展示プラスのCheckoutセッションを作成する |
 | [API86](./API86/README.md) | /billing/portal-sessions | POST | 展示プラスの顧客ポータルセッションを作成する |
-| [API90](./API90/README.md) | /billing/portal-returns | POST | 顧客ポータルから戻ったことを記録し、契約を取り直す |
-| [API94](./API94/README.md) | /billing/checkout-expirations | POST | 申し込みの中断を反映する（前の Checkout のセッションを失効させる） |
-| [API95](./API95/README.md) | /billing/checkout-confirmations | POST | 24 時間をすぎた申し込みの状況を Stripe に確かめる |
+| [API90](./API90/README.md) | /billing/portal/return | POST | 顧客ポータルから戻ったことを記録し、契約を取り直す |
+| [API94](./API94/README.md) | /billing/checkout/expire | POST | 申し込みの中断を反映する（前の Checkout のセッションを失効させる） |
+| [API95](./API95/README.md) | /billing/checkout/confirm | POST | 24 時間をすぎた申し込みの状況を Stripe に確かめる |
 
 ## exports（書き出し）
 

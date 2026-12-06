@@ -53,11 +53,11 @@ Figma のフレーム:
 
 ### 2. 前の週
 
-1 つ前の週を `week` にして取得し直す。いちばん古い週（API70 の `has_previous` が false）では、「前の週」を押せない表示にする（`color/disabled` の背景に `color/disabledText` の文字）。
+API70 の応答の `previous_week` を `week` にして取得し直す。公開写真のない週は API70 が飛ばすので、画面で日付から前の週を求めない。いちばん古い週（`previous_week` がない）では、「前の週」を押せない表示にする（`color/disabled` の背景に `color/disabledText` の文字）。
 
 ### 7. 次の週
 
-1 つ新しい週を `week` にして取得し直す。次の週があるかどうかは、API70 の `has_next` で決める。最新の週（`has_next` が false）では、「次の週」を押せない表示にする（「前の週」と同じ見た目。`color/disabled` の背景に `color/disabledText` の文字）。理由：前の週へ進んだあと、最新の週へ戻れないため。
+API70 の応答の `next_week` を `week` にして取得し直す。最新の週（`next_week` がない）では、「次の週」を押せない表示にする（「前の週」と同じ見た目。`color/disabled` の背景に `color/disabledText` の文字）。理由：前の週へ進んだあと、最新の週へ戻れないため。
 
 ### 3. 写真・ひとこと
 

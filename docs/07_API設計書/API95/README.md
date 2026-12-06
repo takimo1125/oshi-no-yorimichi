@@ -2,7 +2,7 @@
 
 ## 処理概要
 
-- `POST /billing/checkout-confirmations`
+- `POST /billing/checkout/confirm`
 - 申し込みから 24 時間をすぎても契約が有効にならない人（API84 の `checkout_unconfirmed`）の前の Checkout のセッションを Stripe から取り直し、状態に合わせて `t_subscription` を直す。契約の状態を [API84](../API84/README.md) と同じ形で返す
 - 参照：機能一覧 G-01・G-02、UIS40
 
@@ -20,7 +20,7 @@ sequenceDiagram
   participant DB as DB
   participant Stripe as Stripe
   U ->> Next : 操作
-  Next ->> Gin : POST /billing/checkout-confirmations
+  Next ->> Gin : POST /billing/checkout/confirm
   Gin ->> DB : stripe_checkout_session_id を取得する
   Gin ->> Stripe : 前の Checkout のセッションを取り直す
   Gin ->> DB : 状態に合わせて更新する

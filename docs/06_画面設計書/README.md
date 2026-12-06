@@ -139,7 +139,7 @@
 | [UIS45](./UIS45/README.md) | 利用規約 | `/terms` |
 | [UIS46](./UIS46/README.md) | プライバシーポリシー | `/privacy` |
 | [UIS47](./UIS47/README.md) | 特定商取引法に基づく表記 | `/commerce` |
-| [UIS34](./UIS34/README.md) | 週末便メールの配信停止 | `/unsubscribe/{unsubscribe_token}` |
+| [UIS34](./UIS34/README.md) | 週末便メールの配信停止 | `/unsubscribe` |
 
 ### 登録・ログイン
 
@@ -639,7 +639,7 @@ flowchart LR
 
 Figma の「推しのよりみち（最新）」にまだ描いていないこと。描いたら、その行を消す。
 
-いまはない。
+- [UIS34](./UIS34/README.md)：ログインが要る画面にしたので、ヘッダーをログイン中のものにする。「このリンクは使えません」の表示はなくなったので消す
 
 ## 出典
 

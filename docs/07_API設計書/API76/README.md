@@ -9,6 +9,7 @@
 ## 対応画面
 
 - UIS33 通知の設定（「保存する」）
+- UIS34 週末便メールの配信停止（「配信を停止する」。[API75](../API75/README.md) で読んだ設定の `is_weekend_digest_email_enabled` だけを false にして送る）
 
 ## ビジネスロジック
 

@@ -867,13 +867,11 @@ CREATE INDEX idx_1_t_record_public
 | `is_export_enabled` | 書き出しの完了・失敗 | `boolean` | NOT NULL、既定 true |
 | `is_weekly_gallery_enabled` | 週刊ギャラリーに載った通知（アプリ内のみ。メールはない） | `boolean` | NOT NULL、既定 true |
 | `is_weekend_digest_email_enabled` | 週末便メール。本人がオンにしたときだけ送る。アプリ内の `is_weekend_digest_enabled` とは別に効く（アプリ内がオフでも、メールがオンなら送る。[バッチ設計書：メールを止めた相手](../10_バッチ設計書/README.md#メールを止めた相手)） | `boolean` | NOT NULL、既定 false |
-| `unsubscribe_token` | 週末便メールの配信停止リンク（API77・API78）に入れる文字列。暗号論的な乱数 32 バイトを base64url（パディングなし）にした 43 文字。初めてメールを送るときに作り、作り直さない | `varchar(64)` | NULL 可 |
 | `created_at`・`updated_at` | | `timestamptz` | NOT NULL |
 
 インデックス：
 
 - `uk_m_user_notification_setting`（`user_id`）
-- `uk_m_user_notification_setting_unsubscribe_token`（`unsubscribe_token`）。リンクから行を引くため
 
 - 通知を作る側は、種類から対応するフラグを引き（対応は API 側のコードで持つ）、`false` なら行を作りません。月別ページの完成は設定の種類に入れません。
 

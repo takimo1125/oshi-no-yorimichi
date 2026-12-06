@@ -2,7 +2,7 @@
 
 ## 処理概要
 
-- `POST /billing/portal-returns`
+- `POST /billing/portal/return`
 - 顧客ポータルから戻ったことを、`t_subscription.portal_returned_at` に今の時刻で記録し、Stripe から契約を取り直して反映したうえで、契約の状態を [API84](../API84/README.md) と同じ形で返す
 - 参照：機能一覧 G-01・G-02、UIS42
 
@@ -20,7 +20,7 @@ sequenceDiagram
   participant DB as DB
   participant Stripe as Stripe
   U ->> Next : 操作
-  Next ->> Gin : POST /billing/portal-returns
+  Next ->> Gin : POST /billing/portal/return
   Gin ->> DB : portal_returned_at を記録する
   Gin ->> Stripe : 最新の契約を取り直す
   Gin ->> DB : 取り直した契約で上書きする

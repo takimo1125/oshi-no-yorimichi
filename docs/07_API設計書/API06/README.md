@@ -2,7 +2,7 @@
 
 ## 処理概要
 
-- `POST /auth/google/exchanges`
+- `POST /auth/google/exchange`
 - Next.js の Route Handler（`GET /auth/google/callback`）から認可コードと PKCE の検証用の値を受け取り、Cognito でトークンに交換する。あわせてログイン方法の結び付けの振り分けを行う
 - 参照：READMEの認証とセッション「Google」「ログイン方法の結び付け」、UIS05
 
@@ -21,7 +21,7 @@ sequenceDiagram
   participant Cognito as Cognito
   participant SQS as SQS
   U->>Next: 操作
-  Next->>Gin: POST /auth/google/exchanges
+  Next->>Gin: POST /auth/google/exchange
   Gin->>DB: 取得・登録・更新（「DB項目」のとおり）
   Gin->>Cognito: 認可コードをトークンに交換
   Gin->>Cognito: ListUsers / AdminDeleteUser / AdminLinkProviderForUser（結び付けのとき）
