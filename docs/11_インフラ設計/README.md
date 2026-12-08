@@ -289,6 +289,7 @@ AWS 上の構成、環境の分け方、デプロイの流れの正本です。�
 
 - GitHub Actions は、OIDC で各アカウントのロールを受け取ります。アクセスキーは置きません。
 - ブランチは git flow です。[^git-branch-strategy]
+- 初期セットアップまでは `main` に直接入れ、そのあと `develop` と提出用の `release` を作ります。でき上がったら、`main` から `release` へプルリクエストでマージします（[ADR-0033](../12_ADR/0033-提出用のreleaseブランチを置きmainからPRでマージする.md)）。
 - `develop` にマージしたら開発へ自動でデプロイし、`main` にマージしたら GitHub Environments の承認を挟んで本番へデプロイします。
 - Go のコンテナイメージは 1 回だけビルドし、同じものを開発と本番の ECR に入れます。
 - Amplify は、開発のアプリが `develop`、本番のアプリが `main` を見ます。
