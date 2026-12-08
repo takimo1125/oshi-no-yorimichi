@@ -4,7 +4,24 @@
 
 ## 手元に入れるもの
 
-Docker（docker compose を含む）、Go・Node.js・pnpm・Terraform、AWS CLI（開発環境の Cognito 用）、psqldef、Stripe CLI。
+mise、Docker（docker compose を含む）、AWS CLI（開発環境の Cognito 用）、psqldef、Stripe CLI。Go・Node.js・pnpm・Terraform は mise で入れる（[mise で入れる道具](#mise-で入れる道具)）。
+
+## mise で入れる道具
+
+リポジトリ直下の `mise.toml` で、Go・Node.js・pnpm・Terraform の版を固定する。理由：道具の版を 1 つのファイルにまとめ、手元と GitHub Actions（`jdx/mise-action`）で同じ版を使うため。
+
+初めて clone したら、リポジトリ直下で次を打つ。
+
+```bash
+mise trust
+```
+
+```bash
+mise install
+```
+
+- 版は `mise.toml` にだけ書く。`.nvmrc`・`.terraform-version`・`package.json` の `packageManager`・`go.mod` の `toolchain` は作らない。
+- `backend/go.mod` の `go` の行（言語の版）は、`mise.toml` の Go に合わせる。
 
 ## 手元で動かすもの
 
@@ -80,13 +97,13 @@ Next.js を `next dev --experimental-https` で動かす。手元用の Cognito 
 
 ## 使うバージョン
 
-細かい番号は、土台を作るときに、その時点の最新で固定する。GitHub Actions も同じファイルを読む。
+2026-12-09 時点の最新で固定した。GitHub Actions も同じファイルを読む。
 
 | 道具 | バージョン | 固定する場所 |
 | --- | --- | --- |
-| Go | 1.27 | `backend/go.mod` の `go` と `toolchain` |
+| Go | 1.27.4 | `mise.toml`（`backend/go.mod` の `go` も合わせる） |
 | swag・sqlc などの Go の CLI | [API 仕様書と型の作り方](../07_API設計書/README.md#使うバージョン) | `backend/go.mod` の `tool` ディレクティブ |
-| Node.js | 26（LTS） | `frontend/.nvmrc` |
-| pnpm | 12 | `frontend/package.json` の `packageManager` |
-| Terraform | 1.17 | `infrastructure/.terraform-version` |
+| Node.js | 26.14.0（LTS） | `mise.toml` |
+| pnpm | 12.26.0 | `mise.toml` |
+| Terraform | 1.17.3 | `mise.toml` |
 | PostgreSQL | 18 | Terraform（RDS）と docker compose の両方 |
