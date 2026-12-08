@@ -7,7 +7,7 @@
 
 ## 決めたこと
 - ブラウザは Next.js とだけ話す。Gin はブラウザから呼ばない。
-- Gin を呼ぶのは `src/lib/api` だけにする。Next.js に `app/api` を作らず、ブラウザ側のコードから Gin を呼ばない（ESLint で止める）。CORS は設定しない。
+- Gin を呼ぶのは `src/lib/api` だけにする。Next.js に `app/api` を作らず、ブラウザ側のコードから Gin を呼ばない（oxlint で止める）。CORS は設定しない。
 - Cookie は Next.js が扱い、Gin へは `Authorization: Bearer` で渡す（[ADR-0002](0002-CognitoのトークンをHttpOnlyCookieに入れGinが毎回検証する.md)）。
 - 例外は写真のアップロードで、ブラウザが S3 へ直接送る（[ADR-0010](0010-写真はブラウザからS3へ署名付きPOSTで直接送る.md)）。
 - Gin の公開の仕方は [ADR-0011](0011-Ginはapiのホストの公開ALBに出しトークンとWAFで守る.md) で決める。

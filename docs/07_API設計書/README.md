@@ -382,7 +382,7 @@ flowchart TD
 | Cognito のアプリクライアントのクライアントシークレット | Gin だけが持つ |
 
 - Gin は Cookie を読みません。アクセスログにも `Cookie` を出しません。`__Host-` の Cookie は `oshi-no-yorimichi.com` にしか送られず、`api.` には届きません。Gin が見るのは、`Authorization: Bearer <アクセストークン>` ヘッダーのトークンだけです。
-- ブラウザからの Gin の呼び出しは作りません（Next.js に `app/api` を作らない、ブラウザ側のコードから Gin を呼ばない。ESLint で止めます）。CORS は設定しません。
+- ブラウザからの Gin の呼び出しは作りません（Next.js に `app/api` を作らない、ブラウザ側のコードから Gin を呼ばない。oxlint で止めます）。CORS は設定しません。
 - Cognito のログイン・登録の画面（マネージドログイン）は、利用者に出しません。登録・ログイン・パスワード再設定の画面は、自前の Next.js で作ります。Cognito のドメインは、Google でのログインのために、OAuth のエンドポイント（`/oauth2/authorize`・`/oauth2/idpresponse`・`/oauth2/token`）だけを使います。
 - Cognito のアプリクライアントは、クライアントシークレット付きにします。ブラウザも Next.js も Cognito を直接呼びません。
 - Gin の API のパスは `/api/v1/...` で始めます（[ADR-0011](../12_ADR/0011-Ginはapiのホストの公開ALBに出しトークンとWAFで守る.md)）。認証まわりは `/api/v1/auth/*` です。
