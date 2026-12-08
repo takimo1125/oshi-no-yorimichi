@@ -4,11 +4,11 @@
 
 ## 手元に入れるもの
 
-mise、Docker（docker compose を含む）、AWS CLI（開発環境の Cognito 用）、psqldef、Stripe CLI。Go・Node.js・pnpm・Terraform は mise で入れる（[mise で入れる道具](#mise-で入れる道具)）。
+mise、Docker（docker compose を含む）、AWS CLI（開発環境の Cognito 用）、psqldef、Stripe CLI。Go・Node.js・pnpm・Terraform・oxlint・oxfmt は mise で入れる（[mise で入れる道具](#mise-で入れる道具)）。
 
 ## mise で入れる道具
 
-リポジトリ直下の `mise.toml` で、Go・Node.js・pnpm・Terraform の版を固定する。理由：道具の版を 1 つのファイルにまとめ、手元と GitHub Actions（`jdx/mise-action`）で同じ版を使うため。
+リポジトリ直下の `mise.toml` で、Go・Node.js・pnpm・Terraform・oxlint・oxfmt の版を固定する。理由：道具の版を 1 つのファイルにまとめ、手元と GitHub Actions（`jdx/mise-action`）で同じ版を使うため。
 
 初めて clone したら、リポジトリ直下で次を打つ。
 
@@ -91,6 +91,8 @@ Next.js を `next dev --experimental-https` で動かす。手元用の Cognito 
 | バックエンド | API のテスト（ビルドタグ `integration`）。先にコンテナを立てる | `backend/` | `go test -tags integration ./...` |
 | フロントエンド | Vitest（部品と関数） | `frontend/` | `pnpm test` |
 | フロントエンド | Playwright（主な流れ） | `frontend/` | `pnpm test:e2e` |
+| フロントエンド | リント（oxlint） | `frontend/` | `oxlint` |
+| フロントエンド | 整形の確認（oxfmt）。直すときは `oxfmt` | `frontend/` | `oxfmt --check` |
 | API の型の生成 | `swagger.json`・`openapi.json`・`schema.d.ts` を作り直す。GitHub Actions も同じ | リポジトリ直下（`Makefile`。[API の約束](../07_API設計書/README.md)） | `make gen-api` |
 
 テストの分け方は [バックエンド：テストと生成物の置き場所](../03_開発規約/バックエンド.md#テストと生成物の置き場所) と [フロントエンド：テスト](../03_開発規約/フロントエンド.md#テスト) にある。
@@ -106,4 +108,6 @@ Next.js を `next dev --experimental-https` で動かす。手元用の Cognito 
 | Node.js | 26.14.0（LTS） | `mise.toml` |
 | pnpm | 12.26.0 | `mise.toml` |
 | Terraform | 1.17.3 | `mise.toml` |
+| oxlint | 1.97.0 | `mise.toml` |
+| oxfmt | 0.82.0 | `mise.toml` |
 | PostgreSQL | 18 | Terraform（RDS）と docker compose の両方 |
